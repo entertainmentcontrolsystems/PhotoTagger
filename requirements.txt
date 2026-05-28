@@ -1,0 +1,44 @@
+# PhotoTagger — Python Dependencies
+# Install with:  pip install -r requirements.txt
+#
+# PyTorch must be installed FIRST with CUDA support:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+# (cu121 = CUDA 12.1 — matches RTX 3090 drivers; adjust if needed)
+
+# ── Core AI / CV ──────────────────────────────────────────────────────────────
+ultralytics>=8.2.0          # YOLOv8 — object & animal detection
+transformers>=4.40.0        # HuggingFace — BLIP captioning model
+accelerate>=0.29.0          # HuggingFace accelerator (speeds up model load)
+Pillow>=10.0.0              # Image loading for BLIP
+
+# ── Computer Vision ───────────────────────────────────────────────────────────
+opencv-python>=4.9.0        # Focus / sharpness detection (Laplacian)
+
+# ── RAW file support ──────────────────────────────────────────────────────────
+rawpy>=0.18.0               # Decode CR2/CR3/NEF/ARW/etc for focus analysis
+imageio>=2.34.0             # rawpy dependency
+
+# ── System / utilities ────────────────────────────────────────────────────────
+psutil>=5.9.0               # Process priority management
+
+# ── Notes ─────────────────────────────────────────────────────────────────────
+# ExifTool is NOT a Python package — download the Windows binary from:
+#   https://exiftool.org
+# Place exiftool.exe in your PATH or in PhotoTagger/tools/exiftool.exe
+
+# ── Bridge extension server ─────────────────────────────────────────────────
+flask>=3.0.0             # Local REST API server for the Bridge CEP panel
+flask-cors>=4.0.0        # Allow cross-origin requests from CEP's HTML context
+
+# ── Image Quality Assessment ──────────────────────────────────────────────────
+pyiqa>=0.1.10            # IQA model zoo — provides MUSIQ, CLIP-IQA, NIQE etc.
+mediapipe>=0.10.0        # Google Face Mesh — precise eye landmark detection
+
+# ── Identity re-identification ────────────────────────────────────────────────
+deepface>=0.0.93         # ArcFace face embeddings — Python 3.13 compatible
+tf-keras>=2.16.0         # Required by DeepFace
+onnxruntime-gpu>=1.17.0  # GPU inference for face models
+
+# ── Semantic search ───────────────────────────────────────────────────────────
+faiss-cpu>=1.7.4         # FAISS vector index for CLIP semantic search
+                         # (GPU version: pip install faiss-gpu instead)

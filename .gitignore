@@ -1,0 +1,25 @@
+venv/
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+*.egg-info/
+dist/
+build/
+identity_db.sqlite
+identity_db.sqlite-wal
+identity_db.sqlite-shm
+runs/
+label_output/
+yolo_dataset/
+clip_index/
+tools/exiftool.exe
+tools/exiftool_files/
+mediamtx.exe
+
+# Auto-downloaded model files (excluded from repo)
+yolov8x.pt
+yolov8n.pt
+yolo26n.pt
+*_v1.pt
+.DS_Store

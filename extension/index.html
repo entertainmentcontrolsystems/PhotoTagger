@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhotoTagger AI</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-title">
+      <span class="icon">📷</span>
+      <div>
+        <div class="title">PhotoTagger <span class="title-ai">AI</span></div>
+        <div class="subtitle">Focus · People · Animals · Scene</div>
+      </div>
+    </div>
+    <div id="serverBadge" class="badge badge-offline">Server offline</div>
+  </div>
+
+  <!-- Folder row -->
+  <div class="section">
+    <div class="row">
+      <input type="text" id="folderInput" class="folder-input" placeholder="Folder path…" readonly>
+      <button class="btn btn-sm" id="btnFromBridge" title="Use current Bridge folder">↺ Bridge</button>
+    </div>
+  </div>
+
+  <!-- Options -->
+  <div class="section options-row">
+    <label class="chk"><input type="checkbox" id="chkSkip" checked> Skip already tagged</label>
+    <label class="chk"><input type="checkbox" id="chkCaption" checked> Write caption</label>
+    <label class="chk"><input type="checkbox" id="chkSubfolders" checked> Subfolders</label>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat"><div class="stat-val" id="statFound">—</div><div class="stat-lbl">Found</div></div>
+    <div class="stat"><div class="stat-val" id="statProcessed">—</div><div class="stat-lbl">Processed</div></div>
+    <div class="stat"><div class="stat-val" id="statTagged">—</div><div class="stat-lbl">Tagged</div></div>
+    <div class="stat"><div class="stat-val" id="statErrors">—</div><div class="stat-lbl">Errors</div></div>
+    <div class="stat"><div class="stat-val" id="statSkipped">—</div><div class="stat-lbl">Skipped</div></div>
+    <div class="stat"><div class="stat-val" id="statElapsed">—</div><div class="stat-lbl">Elapsed</div></div>
+  </div>
+
+  <!-- Progress -->
+  <div class="section">
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="progressBar" style="width:0%"></div>
+    </div>
+    <div class="current-file" id="currentFile"></div>
+  </div>
+
+  <!-- Log -->
+  <div class="log-header">Activity Log</div>
+  <div class="log" id="log"></div>
+
+  <!-- Buttons -->
+  <div class="btn-row">
+    <button class="btn btn-primary" id="btnStart" disabled>▶ Tag Folder</button>
+    <button class="btn btn-danger"  id="btnStop"  disabled>■ Stop</button>
+    <button class="btn btn-sm"      id="btnRefresh" title="Tell Bridge to reload metadata">↻ Refresh Bridge</button>
+  </div>
+
+  <!-- Model status footer -->
+  <div class="footer" id="modelStatus">Loading models…</div>
+
+  <script src="js/CSInterface.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
